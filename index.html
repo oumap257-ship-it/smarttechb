@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>Smart Bike Tech Company | Future Mobility</title>
+<meta name="description" content="Explore next-generation smart electric bikes and connected mobility technology.">
+
+<style>
+:root {
+ --bg:#050914;--panel:#0c1728;--blue:#00baff;
+ --cyan:#43e7ff;--green:#28df91;--white:#f4f9ff;
+ --muted:#9aadc4;--border:rgba(83,190,255,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.6}
+.container{width:min(1160px,92%);margin:auto}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:20;background:#050914ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:1.5px}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:22px;font-size:13px;color:#c6d6e8}
+.navlinks a:hover{color:var(--cyan)}
+.menu-btn{display:none;background:none;color:white;border:1px solid var(--border);padding:8px 12px;border-radius:8px}
+.hero{min-height:610px;display:flex;align-items:center;background:linear-gradient(90deg,#050914 0%,#050914d9 50%,#05091440),url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1800&q=90') center/cover}
+.hero-content{max-width:650px;padding:85px 0}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:17px 0}
+h1 span{color:var(--blue);text-shadow:0 0 25px #00baff55}
+.hero p{color:#b6c7dc;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:8px;border:1px solid var(--blue);background:linear-gradient(110deg,#008bd0,#00c6ee);color:#00101c;font-weight:800;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 22px #00baff55}
+.btn-outline{background:transparent;color:var(--cyan)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+section{padding:75px 0}
+.heading{text-align:center;max-width:720px;margin:0 auto 38px}
+.heading h2{font-size:clamp(28px,4vw,42px);margin:8px 0}
+.heading p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:linear-gradient(145deg,#101e32,#08111f);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.product-image{height:230px;overflow:hidden;position:relative}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover img{transform:scale(1.05)}
+.tag{position:absolute;top:12px;left:12px;background:#003c59e8;color:var(--cyan);border:1px solid var(--blue);padding:5px 10px;border-radius:20px;font-size:11px}
+.content{padding:20px}
+.content h3{margin:0 0 7px}
+.content p{color:var(--muted);font-size:14px}
+.price{color:var(--green);font-size:25px;font-weight:900}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+.spec{font-size:10px;color:#c9eaff;background:#00baff12;border:1px solid var(--border);padding:5px 8px;border-radius:5px}
+.content .btn{width:100%}
+.tech-section{background:linear-gradient(180deg,#081322,#050914);border-block:1px solid var(--border)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.feature-card{background:#0c1728;border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:.25s}
+.feature-card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 10px 30px #00baff12}
+.feature-card img{width:100%;height:190px;object-fit:cover;display:block}
+.feature-info{padding:17px}
+.feature-info h3{margin:0 0 7px;font-size:17px}
+.feature-info p{color:var(--muted);font-size:13px;margin:0}
+.feature-label{color:var(--cyan);font-size:10px;letter-spacing:1.5px;font-weight:bold}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:9px;border:1px solid var(--border)}
+.order-section{background:linear-gradient(180deg,#050914,#0a1728)}
+.order-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.form-card,.summary{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}
+.full{grid-column:1/-1}
+label{font-size:12px;color:#c6d7e8}
+input,select,textarea{width:100%;padding:12px;border:1px solid #253d59;border-radius:7px;background:#07111f;color:white;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:75px}
+.stock{font-size:12px;color:var(--green);margin-top:5px}
+.accessories{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.accessories label{display:flex;align-items:center;gap:8px;background:#081525;padding:10px;border-radius:7px}
+.accessories input{width:auto;accent-color:var(--blue)}
+.summary-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
+.total{font-size:25px;color:var(--green);font-weight:900}
+.summary .btn{width:100%;margin-top:15px}
+.note{font-size:11px;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.badges span{border:1px solid var(--border);padding:5px 8px;border-radius:5px;font-size:11px;color:#c5d9eb}
+footer{padding:40px 0;border-top:1px solid var(--border);background:#030711}
+.footer-flex{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{font-size:12px;color:var(--muted)}
+footer a{color:var(--cyan)}
+
+/* Green payment confirmation popup */
+.modal{
+ display:none;position:fixed;inset:0;z-index:1000;
+ background:rgba(0,0,0,.78);align-items:center;justify-content:center;
+ padding:18px;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:min(440px,100%);background:#0b1c1b;
+ border:1px solid #28df91;border-radius:17px;
+ padding:30px;text-align:center;
+ box-shadow:0 0 45px #28df9140;
+ animation:appear .25s ease;
+}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.success-icon{
+ width:65px;height:65px;border-radius:50%;margin:0 auto 15px;
+ background:#28df9120;border:2px solid var(--green);
+ display:flex;align-items:center;justify-content:center;
+ color:var(--green);font-size:34px;
+}
+.modal-box h2{color:var(--green);margin:8px 0}
+.modal-box p{color:#d0e5dc;font-size:14px}
+.modal-box .btn{width:100%;margin-top:12px}
+.modal-close{background:none;color:#b6c7dc;border:0;margin-top:13px;cursor:pointer}
+@media(max-width:850px){
+ .grid{grid-template-columns:1fr 1fr}
+ .feature-grid{grid-template-columns:1fr 1fr}
+ .order-wrap{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#07111f;padding:20px;flex-direction:column}
+ .navlinks.open{display:flex}
+ .menu-btn{display:block}
+ .grid,.feature-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .hero{min-height:560px}
+ .gallery img{height:140px}
+ section{padding:58px 0}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="container nav">
+  <a href="#" class="logo">SMART<span>BIKE</span> TECH</a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home">Home</a>
+   <a href="#bikes">Our Bikes</a>
+   <a href="#technology">Technology</a>
+   <a href="#gallery">Gallery</a>
+   <a href="#order">Order</a>
+  </nav>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">The next generation of mobility</div>
+   <h1>RIDE THE <span>FUTURE.</span></h1>
+   <p>Discover a new vision of electric mobility. Explore AI interaction, GPS technology, biometric security, digital displays and connected entertainment.</p>
+   <div class="actions">
+    <a class="btn" href="#bikes">EXPLORE SMART BIKES ↗</a>
+    <a class="btn btn-outline" href="#technology">DISCOVER TECHNOLOGY</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="bikes">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">Explore the collection</div>
+   <h2>ENGINEERED FOR THE FUTURE</h2>
+   <p>Choose your preferred smart bike design.</p>
+  </div>
+  <div class="grid">
+   <article class="card">
+    <div class="product-image">
+     <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1000&q=85" alt="Urban electric bike">
+     <span class="tag">URBAN SERIES</span>
+    </div>
+    <div class="content">
+     <h3>Urban Smart E-Bike</h3>
+     <p>Modern city-inspired mobility design.</p>
+     <div class="price">$100</div>
+     <div class="specs"><span class="spec">AI MODE</span><span class="spec">GPS</span><span class="spec">BIOMETRIC</span></div>
+     <button class="btn" onclick="selectBike('Urban Smart E-Bike')">SELECT THIS BIKE</button>
+    </div>
+   </article>
+
+   <article class="card">
+    <div class="product-image">
+     <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1000&q=85" alt="Mountain electric bike">
+     <span class="tag">ADVENTURE SERIES</span>
+    </div>
+    <div class="content">
+     <h3>Mountain Smart E-Bike</h3>
+     <p>Adventure-inspired styling and connected mobility.</p>
+     <div class="price">$100</div>
+     <div class="specs"><span class="spec">AI MODE</span><span class="spec">GPS</span><span class="spec">SMART DISPLAY</span></div>
+     <button class="btn" onclick="selectBike('Mountain Smart E-Bike')">SELECT THIS BIKE</button>
+    </div>
+   </article>
+
+   <article class="card">
+    <div class="product-image">
+     <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1000&q=85" alt="Folding electric bike">
+     <span class="tag">FLEX SERIES</span>
+    </div>
+    <div class="content">
+     <h3>Folding Smart E-Bike</h3>
+     <p>Compact design for flexible mobility.</p>
+     <div class="price">$100</div>
+     <div class="specs"><span class="spec">AI MODE</span><span class="spec">GPS</span><span class="spec">BLUETOOTH</span></div>
+     <button class="btn" onclick="selectBike('Folding Smart E-Bike')">SELECT THIS BIKE</button>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="tech-section" id="technology">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">Explore the technology</div>
+   <h2>INTELLIGENCE IN EVERY DETAIL</h2>
+   <p>Discover what each smart-bike technology feature means through its own visual showcase.</p>
+  </div>
+
+  <div class="feature-grid">
+   <article class="feature-card">
+    <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=800&q=85" alt="AI digital interaction technology">
+    <div class="feature-info"><div class="feature-label">01 / INTELLIGENCE</div><h3>AI Voice Assistant</h3><p>Interact with the bike's compatible AI system using voice commands and receive information through its smart interface.</p></div>
+   </article>
+
+   <article class="feature-card">
+    <img src="https://images.unsplash.com/photo-1524666041070-9a8769f8b3b5?auto=format&fit=crop&w=800&q=85" alt="GPS map navigation">
+    <div class="feature-info"><div class="feature-label">02 / NAVIGATION</div><h3>GPS Tracking</h3><p>Location tracking and navigation technology to help riders locate and navigate with compatible systems.</p></div>
+   </article>
+
+   <article class="feature-card">
+    <img src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=800&q=85" alt="Fingerprint biometric security">
+    <div class="feature-info"><div class="feature-label">03 / SECURITY</div><h3>Biometric Fingerprint Lock</h3><p>Fingerprint-based access technology for authorized riders.</p></div>
+   </article>
+
+   <article class="feature-card">
+    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=85" alt="Smart touchscreen display">
+    <div class="feature-info"><div class="feature-label">04 / CONTROL</div><h3>Smart Digital Display</h3><p>A digital interface for viewing supported riding information, battery data and smart functions.</p></div>
+   </article>
+
+   <article class="feature-card">
+    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=85" alt="Audio entertainment">
+    <div class="feature-info"><div class="feature-label">05 / ENTERTAINMENT</div><h3>Built-in Speakers</h3><p>Integrated audio entertainment for compatible music playback and voice notifications.</p></div>
+   </article>
+
+   <article class="feature-card">
+    <img src="https://images.unsplash.com/photo-1608156639585-b3a032ef9689?auto=format&fit=crop&w=800&q=85" alt="Bluetooth wireless technology">
+    <div class="feature-info"><div class="feature-label">06 / CONNECTIVITY</div><h3>Bluetooth Connectivity</h3><p>Connect compatible smartphones, headphones and other wireless devices.</p></div>
+   </article>
+
+   <article class="feature-card">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=85" alt="Electric bike security alarm">
+    <div class="feature-info"><div class="feature-label">07 / PROTECTION</div><h3>Anti-Theft Security</h3><p>Compatible alarm and motion-detection technology for additional protection.</p></div>
+   </article>
+
+   <article class="feature-card">
+    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=85" alt="Battery and energy technology">
+    <div class="feature-info"><div class="feature-label">08 / PERFORMANCE</div><h3>Battery Monitoring</h3><p>Monitor battery information and supported riding data through the digital interface.</p></div>
+   </article>
+
+   <article class="feature-card">
+    <img src="https://images.unsplash.com/photo-1506629905607-d9d9b6e6e0c5?auto=format&fit=crop&w=800&q=85" alt="LED lighting technology">
+    <div class="feature-info"><div class="feature-label">09 / VISIBILITY</div><h3>Smart LED Lighting</h3><p>Modern lighting and visibility features for supported bike models.</p></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">Visual experience</div>
+   <h2>EXPLORE THE DESIGN</h2>
+   <p>Discover product styling and smart mobility inspiration.</p>
+  </div>
+  <div class="gallery">
+   <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=700&q=85" alt="Electric bicycle">
+   <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=700&q=85" alt="Bicycle design">
+   <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=700&q=85" alt="Electric bicycle detail">
+   <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=85" alt="Bike technology">
+  </div>
+ </div>
+</section>
+
+<section class="order-section" id="order">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">Start your journey</div>
+   <h2>CONFIGURE YOUR SMART BIKE</h2>
+   <p>Select your preferred bike, colour and accessories.</p>
+  </div>
+
+  <div class="order-wrap">
+   <div class="form-card">
+    <h3>Customer & Bike Details</h3>
+    <form id="orderForm">
+     <div class="form-grid">
+      <div class="field full"><label>Full name *</label><input id="name" required placeholder="Your full name"></div>
+      <div class="field"><label>Email address *</label><input id="email" type="email" required placeholder="you@example.com"></div>
+      <div class="field"><label>Phone number *</label><input id="phone" type="tel" required placeholder="+1..."></div>
+      <div class="field"><label>Country *</label><input id="country" required value="United States"></div>
+      <div class="field"><label>State *</label><input id="state" required placeholder="Your state"></div>
+      <div class="field"><label>City *</label><input id="city" required placeholder="Your city"></div>
+      <div class="field"><label>ZIP code *</label><input id="zip" required placeholder="ZIP code"></div>
+      <div class="field full"><label>Street address *</label><input id="address" required placeholder="Street address"></div>
+      <div class="field full"><label>Apartment / Unit</label><input id="unit" placeholder="Optional"></div>
+      <div class="field full">
+       <label>Select bike *</label>
+       <select id="bike" required>
+        <option>Urban Smart E-Bike</option>
+        <option>Mountain Smart E-Bike</option>
+        <option>Folding Smart E-Bike</option>
+       </select>
+      </div>
+      <div class="field full">
+       <label>Choose colour *</label>
+       <select id="colour" required onchange="updateStock()">
+        <option>Satin Black</option>
+        <option>Metallic Navy</option>
+        <option>Graphite Silver</option>
+       </select>
+       <div class="stock" id="stockText">5 units displayed for this colour</div>
+      </div>
+      <div class="field full">
+       <label>Choose your accessories (included in the $100 package)</label>
+       <div class="accessories">
+        <label><input type="checkbox" name="accessory" value="Helmet"> Helmet</label>
+        <label><input type="checkbox" name="accessory" value="Riding gloves"> Riding gloves</label>
+        <label><input type="checkbox" name="accessory" value="Security lock"> Security lock</label>
+        <label><input type="checkbox" name="accessory" value="LED lights"> LED lights</label>
+        <label><input type="checkbox" name="accessory" value="Reflective vest"> Reflective vest</label>
+        <label><input type="checkbox" name="accessory" value="Repair kit"> Repair kit</label>
+       </div>
+      </div>
+      <div class="field full"><label>Delivery instructions</label><textarea id="instructions" placeholder="Additional delivery information..."></textarea></div>
+     </div>
+     <button class="btn" type="submit" style="width:100%;margin-top:20px">SUBMIT ORDER DETAILS</button>
+    </form>
+   </div>
+
+   <aside class="summary">
+    <h3>Your Package</h3>
+    <div class="summary-line"><span>Bike</span><span id="summaryBike">Urban Smart E-Bike</span></div>
+    <div class="summary-line"><span>Colour</span><span id="summaryColour">Satin Black</span></div>
+    <div class="summary-line"><span>Accessories</span><span id="summaryAccessories">None selected</span></div>
+    <div class="summary-line"><strong>Total package price</strong><span class="total">$100.00</span></div>
+    <p class="note">One bike package is priced at $100, regardless of selected colour or included accessories. The payment link charges $100 per payment.</p>
+    <a class="btn" style="width:100%;margin-top:15px" href="https://www.paypal.com/ncp/payment/8RK975DHYKNMG" target="_blank" rel="noopener">PAY $100 WITH PAYPAL ↗</a>
+    <div class="badges">
+     <span>🔒 PayPal checkout</span>
+     <span>🇺🇸 USA delivery</span>
+     <span>🛠️ 1-year limited warranty</span>
+    </div>
+    <p class="note">Delivery arrangements and availability are confirmed with the customer.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-flex">
+  <div><a href="#" class="logo">SMART<span>BIKE</span> TECH</a><p>Intelligent mobility. Connected experiences.</p></div>
+  <div><strong>Customer Support</strong><p><a href="mailto:nexoradigitalke45@gmail.com">nexoradigitalke45@gmail.com</a></p></div>
+  <div><p>© 2026 Smart Bike Tech Company. All rights reserved.</p></div>
+ </div>
+</footer>
+
+<!-- Green confirmation popup -->
+<div class="modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <div class="success-icon">✓</div>
+  <h2 id="modalTitle">Order Details Submitted!</h2>
+  <p>Thank you for choosing Smart Bike Tech Company.</p>
+  <p><strong>Kindly complete payment before placing your order.</strong></p>
+  <p>Your package total is <strong>$100.00</strong>. Complete your payment securely through PayPal.</p>
+  <button class="btn" onclick="continueToPayment()">COMPLETE PAYMENT ↗</button>
+  <button class="modal-close" onclick="closeModal()">Close</button>
+ </div>
+</div>
+
+<script>
+const PAYPAL_LINK="https://www.paypal.com/ncp/payment/8RK975DHYKNMG";
+const stock={
+ "Satin Black":5,
+ "Metallic Navy":5,
+ "Graphite Silver":5
+};
+
+function toggleMenu(){
+ document.getElementById("navlinks").classList.toggle("open");
+}
+document.querySelectorAll(".navlinks a").forEach(a=>{
+ a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open"));
+});
+
+function selectBike(name){
+ document.getElementById("bike").value=name;
+ updateSummary();
+ document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+
+function updateStock(){
+ const colour=document.getElementById("colour").value;
+ document.getElementById("stockText").textContent=stock[colour]+" units displayed for this colour";
+ updateSummary();
+}
+
+function updateSummary(){
+ document.getElementById("summaryBike").textContent=document.getElementById("bike").value;
+ document.getElementById("summaryColour").textContent=document.getElementById("colour").value;
+ const accessories=[...document.querySelectorAll('input[name="accessory"]:checked')].map(x=>x.value);
+ document.getElementById("summaryAccessories").textContent=accessories.length?accessories.join(", "):"None selected";
+}
+
+document.getElementById("bike").addEventListener("change",updateSummary);
+document.querySelectorAll('input[name="accessory"]').forEach(el=>el.addEventListener("change",updateSummary));
+
+function closeModal(){
+ document.getElementById("paymentModal").classList.remove("show");
+}
+
+function continueToPayment(){
+ window.location.href=PAYPAL_LINK;
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!this.reportValidity())return;
+
+ // Show the green payment reminder after valid form submission.
+ document.getElementById("paymentModal").classList.add("show");
+});
+
+document.getElementById("paymentModal").addEventListener("click",function(e){
+ if(e.target===this)closeModal();
+});
+
+updateSummary();
+updateStock();
+</script>
+</body>
+</html>
